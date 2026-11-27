@@ -15,7 +15,7 @@ export function SignUp(){
             toast.error('Password Dont Match')
         }
         
-      const res = await fetch(('https://amazon-clone-backend-s4ui.onrender.com/signup'),{
+      const res = await fetch(('https://amazon-clone-backend-4c6h.onrender.com/signup'),{
             method:"POST",
             headers: {
                 'Content-Type' : 'application/json'

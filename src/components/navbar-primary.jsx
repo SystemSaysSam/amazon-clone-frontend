@@ -31,7 +31,7 @@ export function NavbarPrimary({counter}){
     // truncate to first 20 characters and add ...
     
     async function showName(){
-      const res = await fetch(`https://amazon-clone-backend-s4ui.onrender.com/user/${userEmail}`);
+      const res = await fetch(`https://amazon-clone-backend-4c6h.onrender.com/user/${userEmail}`);
       const user = await res.json();
       setUserName(user.name)
       setAddForNav(user.address.replace(/^(.{12}).+/, '$1...')) 

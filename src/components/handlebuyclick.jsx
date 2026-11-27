@@ -28,7 +28,7 @@ export function useUserBuys(){
             status: 'Order Placed'
         }
         console.log('newOrder being sent:', newOrder) 
-        const res = await fetch(`https://amazon-clone-backend-s4ui.onrender.com/orders`,{
+        const res = await fetch(`https://amazon-clone-backend-4c6h.onrender.com/orders`,{
             method:"POST",
             headers: {
                 'Content-Type' : 'application/json'
@@ -66,7 +66,7 @@ export function useUserBuys(){
                 status: 'Order Placed'
                     }
    
-                return fetch(`https://amazon-clone-backend-s4ui.onrender.com/orders?email=${user}`,{
+                return fetch(`https://amazon-clone-backend-4c6h.onrender.com/orders?email=${user}`,{
                     method:"POST",
                     headers :{
                         'Content-type':'application/json'
