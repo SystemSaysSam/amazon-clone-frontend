@@ -6,9 +6,14 @@ import { ToastContainer, toast } from 'react-toastify';
 const EMOJIS = ['😊', '😄', '😁', '🙂', '😃','🥺'];
 
 export function Signout() {
+  useEffect(() => {
+  localStorage.removeItem('userEmail');
+  localStorage.removeItem('zodukoAuthToken');
+}, []);
   const [emojiIndex, setEmojiIndex] = useState(0);
   const [fade, setFade] = useState(true);
   const navigate=useNavigate();
+
 
   useEffect(() => {
     const interval = setInterval(() => {
