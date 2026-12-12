@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom"
 import { ToastContainer,toast } from "react-toastify";
 export function useUserBuys(){
     const user = localStorage.getItem('userEmail');
+    const token = localStorage.getItem('zodukoAuthToken');
     const [Loading,SetLoading]=useState(false)
     const navigate=useNavigate()
      useEffect(() => {
@@ -31,7 +32,8 @@ export function useUserBuys(){
         const res = await fetch(`https://amazon-clone-backend-4c6h.onrender.com/orders`,{
             method:"POST",
             headers: {
-                'Content-Type' : 'application/json'
+                'Content-Type' : 'application/json',
+                Authorization: `Bearer ${token}`
             },
             body: JSON.stringify(newOrder)
         })
@@ -69,7 +71,8 @@ export function useUserBuys(){
                 return fetch(`https://amazon-clone-backend-4c6h.onrender.com/orders?email=${user}`,{
                     method:"POST",
                     headers :{
-                        'Content-type':'application/json'
+                        'Content-type':'application/json',
+                        Authorization: `Bearer ${token}`
                     },
                     body:JSON.stringify(newOrder)
                 })       
