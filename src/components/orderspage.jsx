@@ -12,16 +12,19 @@ export function OrdersPage() {
   console.log(userEmail)
   const allproducts=data.cards.flatMap((item)=>item.products || [])
   useEffect(() => {
-    const userEmail=localStorage.getItem('userEmail')
-    const url = `https://amazon-clone-backend-4c6h.onrender.com/orders?email=${userEmail}`
-  console.log('URL:', url) // 👈 copy this exact URL and open in browser
-     console.log('userEmail is:', JSON.stringify(userEmail))
-  fetch(`https://amazon-clone-backend-4c6h.onrender.com/orders?email=${userEmail}`)
-    .then(res => res.json())
-    .then(data => {
-      console.log('order received from backend',data);
+  const token = localStorage.getItem('zodukoAuthToken');
+  if (!token) return;
+
+  fetch('https://amazon-clone-backend-4c6h.onrender.com/orders', {
+    headers: { Authorization: `Bearer ${token}` }
+  })
+    .then(async (res) => {
+      if (!res.ok) throw new Error(`Orders request failed (${res.status})`);
+      const data = await res.json();
+      if (!Array.isArray(data)) throw new Error('Expected an orders array');
       setOrders(data);
-    });
+    })
+    .catch((error) => console.error(error.message));
 }, []);
    if (orders.length === 0) {
     return <EmptyOrders onBrowse={() => window.location.href = '/'} />;
