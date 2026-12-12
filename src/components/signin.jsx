@@ -7,26 +7,36 @@ export function SignIn(){
 const [email, setEmail] = useState('');
 const [password, setPassword] = useState('');
 const navigate=useNavigate();
-async function  handleLoginRequest(){
-  const res = await fetch('https://amazon-clone-backend-4c6h.onrender.com/login',{
-    method:'POST',
-    headers:{'Content-Type':'application/json'
-  },
-    body:JSON.stringify({
-      email, 
-      password
-    })
-  })
-  const data= await res.text()
-    if(!res.ok){
-      toast.info(data);
+async function handleLoginRequest() {
+  try {
+    const res = await fetch('https://amazon-clone-backend-4c6h.onrender.com/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password })
+    });
+
+    const raw = await res.text();
+    let data;
+    try { data = JSON.parse(raw); } catch { data = null; }
+
+    if (!res.ok) {
+      toast.info(data?.message || `Login failed (${res.status})`);
       return;
     }
 
-    toast.success("Login Successful");
+    if (typeof data?.token !== 'string' || !data.token) {
+      toast.error('Login response did not include a token.');
+      return;
+    }
+
+    localStorage.setItem('zodukoAuthToken', data.token);
+    localStorage.setItem('userEmail', data.user?.email ?? email);
+    toast.success('Login Successful');
     navigate('/');
-    localStorage.setItem('userEmail', email);
- }
+  } catch {
+    toast.error('Could not log in. Please try again.');
+  }
+}
     function navigateToSignup(){
         navigate('/signup')
     } 
