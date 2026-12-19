@@ -42,7 +42,7 @@ export function NavbarPrimary({counter}){
 
   try {
     const res = await fetch(
-      `https://amazon-clone-backend-4c6h.onrender.com/user/${encodeURIComponent(userEmail)}`,
+      `https://amazon-clone-backend-0ki9.onrender.com/user/${encodeURIComponent(userEmail)}`,
       { headers: { Authorization: `Bearer ${token}` } }
     );
     if (!res.ok) return resetLocation();

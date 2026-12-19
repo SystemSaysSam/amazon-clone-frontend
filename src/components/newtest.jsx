@@ -1,4 +1,4 @@
-await fetch('https://amazon-clone-backend-4c6h.onrender.com/orderspage',{
+await fetch('https://amazon-clone-backend-0ki9.onrender.com/orderspage',{
             method:"POST",
             headers: {
                 'Content-Type' : 'application/json'

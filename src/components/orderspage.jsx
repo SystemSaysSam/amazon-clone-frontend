@@ -15,7 +15,7 @@ export function OrdersPage() {
   const token = localStorage.getItem('zodukoAuthToken');
   if (!token) return;
 
-  fetch('https://amazon-clone-backend-4c6h.onrender.com/orders', {
+  fetch('https://amazon-clone-backend-0ki9.onrender.com/orders', {
     headers: { Authorization: `Bearer ${token}` }
   })
     .then(async (res) => {

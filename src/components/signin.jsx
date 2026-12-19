@@ -9,7 +9,7 @@ const [password, setPassword] = useState('');
 const navigate=useNavigate();
 async function handleLoginRequest() {
   try {
-    const res = await fetch('https://amazon-clone-backend-4c6h.onrender.com/login', {
+    const res = await fetch('https://amazon-clone-backend-0ki9.onrender.com/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password })
